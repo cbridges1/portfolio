@@ -159,3 +159,49 @@ export const releaseStrategies: ReleaseStrategy[] = [
 		where: "Hyve · Krawlpass",
 	},
 ];
+
+/** Observability and logging practices, each tied to where it is actually used. */
+export const observabilityPractices: ReleaseStrategy[] = [
+	{
+		title: "Request IDs end to end",
+		summary: "Every request can be traced from the user's error message to the log line.",
+		practice:
+			"Every Krawlpass API response carries a UUIDv7 `X-Request-Id`, and the same ID is in the log of anything that goes wrong. Users see a plain error with the request ID — never stack traces or internals — so a support report points straight at the log.",
+		where: "Krawlpass",
+	},
+	{
+		title: "Structured logs, not prose",
+		summary: "Logs are key/value data that can be searched and filtered.",
+		practice:
+			"Unexpected Krawlpass API errors are logged as one JSON object with level, request ID, method, path and stack. Hyve's controllers log through controller-runtime's structured logger, with the cluster or object attached to every line as context.",
+		where: "Hyve · Krawlpass",
+	},
+	{
+		title: "Audit logs: who did what, and why",
+		summary: "Access to clusters and user data leaves a record.",
+		practice:
+			"Hyve's host writes a JSON line for every request it proxies to a cluster — user, groups, cluster, verb, path, status, duration and client — switchable at install or live from Settings. Krawlpass records every admin action with the actor, target and a required reason; even viewing a user's data is logged, and the privacy policy says so.",
+		where: "Hyve · Krawlpass",
+	},
+	{
+		title: "Full-fidelity production logs",
+		summary: "Keep every event while traffic allows it; sample later, on purpose.",
+		practice:
+			"Krawlpass runs Cloudflare Workers Logs in dev and prod at 100% head sampling, covering requests, cron runs and console output, with live tailing through `wrangler tail`. The admin portal links straight to each environment's logs.",
+		where: "Krawlpass",
+	},
+	{
+		title: "Health probes & status conditions",
+		summary: "The platform reports its own state in the places operators already look.",
+		practice:
+			"Hyve's controller serves liveness and readiness on `/healthz` and the host on `/ping` (over HTTPS when TLS is on). Templates report a `Ready` condition with the observed generation, so `kubectl` shows whether the latest change has been applied.",
+		where: "Hyve",
+	},
+	{
+		title: "Fail loudly, leak nothing",
+		summary: "Errors are logged, never swallowed — and secrets never reach the log.",
+		practice:
+			"A failed audit write or background job is logged rather than dropped, and misconfiguration is flagged at startup with a pointer to the docs. Hyve redacts credentials from URLs in errors and masks secret settings.",
+		where: "Hyve · Krawlpass",
+	},
+];

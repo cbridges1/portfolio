@@ -1,17 +1,18 @@
 ---
 /**
- * Release strategies, each with where it's used. `compact` shows titles and
+ * Practice cards (release strategies, observability), each with where it's used. `compact` shows titles and
  * one-line summaries only (homepage); the full version adds the details.
  */
-import { releaseStrategies } from "../data/projects";
+import { releaseStrategies, type ReleaseStrategy } from "../data/projects";
 
 interface Props {
+	items?: ReleaseStrategy[];
 	compact?: boolean;
 	limit?: number;
 }
 
-const { compact = false, limit } = Astro.props;
-const items = limit ? releaseStrategies.slice(0, limit) : releaseStrategies;
+const { items: all = releaseStrategies, compact = false, limit } = Astro.props;
+const items = limit ? all.slice(0, limit) : all;
 const tone = (where: string) =>
 	where === "Hyve" ? "hyve" : where === "Krawlpass" ? "krawl" : "both";
 ---

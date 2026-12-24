@@ -19,7 +19,7 @@ export const GET: APIRoute = async () => {
     throw new Error("Missing resume content entry: src/content/resume/resume.md");
   }
 
-  const { basics, experience, projects, education, skills } = resumeEntry.data;
+  const { basics, experience, projects, expertise, education, skills } = resumeEntry.data;
 
   const contactRuns: (TextRun | ExternalHyperlink)[] = [
     new TextRun(basics.location),
@@ -100,6 +100,16 @@ export const GET: APIRoute = async () => {
       ...project.bullets.map(bulletParagraph),
     ]),
 
+    ...(expertise.length > 0
+      ? [
+          sectionHeading("Expertise"),
+          ...expertise.flatMap((area) => [
+            entryHeading(area.area),
+            ...area.bullets.map(bulletParagraph),
+          ]),
+        ]
+      : []),
+
     sectionHeading("Education"),
     ...education.flatMap((school) => [
       entryHeading(school.school, `${school.startDate} — ${school.endDate}`, school.location),
@@ -115,16 +125,15 @@ export const GET: APIRoute = async () => {
     ]),
 
     sectionHeading("Skills"),
-    ...skills.map(
-      (group) =>
-        new Paragraph({
-          spacing: { after: 100 },
-          children: [
-            new TextRun({ text: `${group.category}:  `, bold: true }),
-            new TextRun({ text: group.items.join(" · "), color: MUTED }),
-          ],
-        }),
-    ),
+    // One compact paragraph in small type; Expertise above carries the detail.
+    new Paragraph({
+      spacing: { after: 60 },
+      children: skills.flatMap((group, i) => [
+        new TextRun({ text: `${group.category}: `, bold: true, size: 18 }),
+        new TextRun({ text: group.items.join(", "), color: MUTED, size: 18 }),
+        ...(i < skills.length - 1 ? [new TextRun({ text: "  ·  ", color: "9CA3AF", size: 18 })] : []),
+      ]),
+    }),
   ];
 
   const doc = new Document({

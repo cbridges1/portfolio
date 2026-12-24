@@ -43,6 +43,19 @@ projects:
       - "React/TypeScript app wrapped with Capacitor, with background GPS recording and route following through native Swift and Java code; live on the App Store and Google Play."
       - "Hono API on Cloudflare Workers (Durable Objects, R2, libSQL) with sign-in, sync, live sharing and RevenueCat subscriptions, all switchable per platform, group or person from a React admin portal."
       - "GitHub Actions pipeline that tests, deploys to Cloudflare and uploads iOS and Android builds to TestFlight and the Play Console from any branch."
+expertise:
+  - area: Release Engineering
+    bullets:
+      - "Versioned releases computed by one GitHub Actions workflow and cut only from main; GoReleaser publishes binaries, checksums, multi-arch images and a Homebrew formula alongside a Helm chart."
+      - "Deploy decoupled from release with server-side feature flags targeted per platform, group or user, plus a build-time kill switch and timed fallback for app-store builds."
+      - "Progressive delivery: canary, one-at-a-time and paused rollouts across Fleet cluster groups; dev-to-prod promotion; TestFlight and Play internal-track betas before public release."
+      - "Pipeline safety: pre-flight App Store checks, commit-pinned actions, actionlint, zizmor and dependency audit gates; upgrades verify the release and its checksum before rolling out."
+  - area: Observability & Logging
+    bullets:
+      - "Every API request tagged with a UUIDv7 request ID, returned to clients and attached to structured JSON error logs; users never see stack traces or internals."
+      - "Audit logging: a JSON line per request proxied to a Kubernetes cluster (user, cluster, verb, status, duration), toggled live; admin actions stored with actor, target and a required reason, including views of user data."
+      - "Full-fidelity production logs on Cloudflare Workers (100% sampling, live tail) and structured key/value controller logging through controller-runtime."
+      - "Liveness and readiness probes, Kubernetes status conditions with observed generation, and failures logged rather than swallowed, with credentials redacted."
 education:
   - school: Jacksonville State University
     location: Jacksonville, AL

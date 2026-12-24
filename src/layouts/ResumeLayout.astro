@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { resume } = Astro.props;
-const { basics, summary, experience, projects, education, skills } = resume;
+const { basics, summary, experience, projects, expertise, education, skills } = resume;
 const base = import.meta.env.BASE_URL;
 
 const portfolioUrl = "https://cbridges1.github.io/portfolio/";
@@ -90,6 +90,22 @@ const qrCodeSvg = await QRCode.toString(portfolioUrl, {
 				))}
 			</section>
 
+			{expertise.length > 0 && (
+				<section class="resume-section">
+					<h2>Expertise</h2>
+					{expertise.map((area) => (
+						<article class="entry">
+							<div class="entry-heading">
+								<h3>{area.area}</h3>
+							</div>
+							<ul>
+								{area.bullets.map((bullet) => <li>{bullet}</li>)}
+							</ul>
+						</article>
+					))}
+				</section>
+			)}
+
 			<section class="resume-section">
 				<h2>Education</h2>
 				{education.map((school) => (
@@ -111,14 +127,13 @@ const qrCodeSvg = await QRCode.toString(portfolioUrl, {
 
 			<section class="resume-section">
 				<h2>Skills</h2>
-				<div class="skills-grid">
-					{skills.map((group) => (
-						<div class="skill-group">
-							<h3>{group.category}</h3>
-							<p>{group.items.join(" · ")}</p>
-						</div>
+				<p class="skills-compact">
+					{skills.map((group, i) => (
+						<span class="skill-group">
+							<strong>{group.category}:</strong> {group.items.join(", ")}{i < skills.length - 1 && <span class="skill-sep" aria-hidden="true"> · </span>}
+						</span>
 					))}
-				</div>
+				</p>
 			</section>
 		</main>
 
@@ -333,21 +348,22 @@ const qrCodeSvg = await QRCode.toString(portfolioUrl, {
 				color: #374151;
 			}
 
-			.skills-grid {
-				display: grid;
-				grid-template-columns: repeat(2, 1fr);
-				gap: 0.6rem 1.5rem;
-			}
-
-			.skill-group h3 {
-				margin: 0 0 0.15rem;
-				font-size: 0.9rem;
-			}
-
-			.skill-group p {
+			/* Skills: one compact paragraph — the Expertise section above carries
+			   the detail, so this is a scannable keyword list in small type. */
+			.skills-compact {
 				margin: 0;
-				font-size: 0.88rem;
-				color: #374151;
+				font-size: 0.78rem;
+				line-height: 1.55;
+				color: #4b5563;
+			}
+
+			.skills-compact strong {
+				color: #1f2937;
+				font-weight: 600;
+			}
+
+			.skill-sep {
+				color: #9ca3af;
 			}
 
 			@media (max-width: 700px) {
@@ -356,9 +372,6 @@ const qrCodeSvg = await QRCode.toString(portfolioUrl, {
 					margin: 0;
 				}
 
-				.skills-grid {
-					grid-template-columns: 1fr;
-				}
 			}
 
 			@media print {
@@ -392,8 +405,7 @@ const qrCodeSvg = await QRCode.toString(portfolioUrl, {
 					box-decoration-break: clone;
 				}
 
-				.entry,
-				.skill-group {
+				.entry {
 					break-inside: avoid;
 				}
 			}

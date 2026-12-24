@@ -36,6 +36,14 @@ const resumeSchema = z.object({
       bullets: z.array(z.string()),
     }),
   ),
+  expertise: z
+    .array(
+      z.object({
+        area: z.string(),
+        bullets: z.array(z.string()),
+      }),
+    )
+    .default([]),
   education: z.array(
     z.object({
       school: z.string(),

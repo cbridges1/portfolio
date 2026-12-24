@@ -5,6 +5,7 @@ description: Technical skills and experience of Jalen Bridges
 
 import { Card, CardGrid } from "@astrojs/starlight/components";
 import ReleaseStrategies from "../../components/ReleaseStrategies.astro";
+import { observabilityPractices } from "../../data/projects";
 
 ## Platform & Infrastructure
 
@@ -50,6 +51,12 @@ import ReleaseStrategies from "../../components/ReleaseStrategies.astro";
 How I get changes from a commit to users safely — each practice below is in use in my own projects, not just read about.
 
 <ReleaseStrategies />
+
+## Observability & Logging
+
+How I make systems explain themselves — request tracing, structured and audit logs, and health reporting, all in use in my own projects.
+
+<ReleaseStrategies items={observabilityPractices} />
 
 ---
 
