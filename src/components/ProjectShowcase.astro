@@ -1,0 +1,187 @@
+---
+/**
+ * A large two-column feature panel for a project: copy on one side, a visual
+ * (passed in the default slot) on the other. `flip` swaps the sides and
+ * `theme` picks the glow colour behind the visual.
+ */
+import { Icon } from "@astrojs/starlight/components";
+
+interface Props {
+	name: string;
+	kicker: string;
+	summary: string;
+	highlights: string[];
+	tags: string[];
+	href: string;
+	links: { label: string; href: string }[];
+	theme: "hyve" | "krawl";
+	flip?: boolean;
+}
+
+const { name, kicker, summary, highlights, tags, href, links, theme, flip = false } = Astro.props;
+---
+
+<article class:list={["showcase not-content", `showcase--${theme}`, { "showcase--flip": flip }]}>
+	<div class="showcase-visual">
+		<slot />
+	</div>
+	<div class="showcase-copy">
+		<p class="kicker">{kicker}</p>
+		<h3><a href={href}>{name}</a></h3>
+		<p class="summary">{summary}</p>
+		<ul class="highlights">
+			{
+				highlights.map((h) => (
+					<li>
+						<Icon name="approve-check-circle" size="1.05rem" />
+						{h}
+					</li>
+				))
+			}
+		</ul>
+		<ul class="tags" aria-label="Built with">
+			{tags.map((t) => <li>{t}</li>)}
+		</ul>
+		<div class="links">
+			<a class="cta" href={href}>
+				Read the case study <Icon name="right-arrow" size="1rem" />
+			</a>
+			{
+				links.map((l) => (
+					<a class="ext" href={l.href} rel="noopener">
+						{l.label}
+						<Icon name="external" size="0.85rem" />
+					</a>
+				))
+			}
+		</div>
+	</div>
+</article>
+
+<style>
+	.showcase {
+		--glow: var(--jb-accent-glow);
+		display: grid;
+		gap: 2rem;
+		align-items: center;
+		padding: 1.5rem;
+		border-radius: 1.25rem;
+		border: 1px solid var(--sl-color-hairline);
+		background: var(--jb-surface);
+		transition: border-color 0.2s ease;
+	}
+	.showcase:hover { border-color: var(--sl-color-gray-5); }
+	.showcase + .showcase { margin-top: 1.5rem; }
+	.showcase--hyve { --glow: var(--jb-hyve-glow); --tint: var(--jb-hyve); }
+	.showcase--krawl { --glow: var(--jb-krawl-glow); --tint: var(--jb-krawl); }
+
+	@media (min-width: 52rem) {
+		.showcase {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: 3rem;
+			padding: 2.25rem;
+		}
+		.showcase--flip .showcase-visual { order: 2; }
+	}
+
+	.showcase-visual > :global(.terminal) { width: 100%; }
+	.showcase-visual {
+		position: relative;
+		min-width: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 18rem;
+		padding: 1.5rem;
+		border-radius: 1rem;
+		overflow: hidden;
+		background:
+			radial-gradient(ellipse 80% 70% at 50% 100%, var(--glow), transparent 70%),
+			var(--jb-surface-2);
+	}
+
+	.kicker {
+		margin: 0 0 0.5rem;
+		font-size: var(--sl-text-xs);
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--tint);
+	}
+	h3 {
+		margin: 0;
+		font-size: var(--sl-text-3xl);
+		font-weight: 700;
+		letter-spacing: -0.03em;
+	}
+	h3 a {
+		color: var(--sl-color-white);
+		text-decoration: none;
+	}
+	h3 a:hover { color: var(--tint); }
+	.summary {
+		margin: 0.75rem 0 0;
+		color: var(--sl-color-gray-2);
+		line-height: 1.65;
+	}
+	.highlights {
+		list-style: none;
+		margin: 1.25rem 0 0;
+		padding: 0;
+		display: grid;
+		gap: 0.5rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
+	.highlights li {
+		display: flex;
+		gap: 0.55rem;
+		align-items: flex-start;
+	}
+	.highlights :global(svg) {
+		flex-shrink: 0;
+		margin-top: 0.15rem;
+		color: var(--tint);
+	}
+	.tags {
+		list-style: none;
+		margin: 1.25rem 0 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+	.tags li {
+		font-size: var(--sl-text-xs);
+		font-family: var(--jb-font-mono);
+		padding: 0.2rem 0.55rem;
+		border-radius: 0.4rem;
+		border: 1px solid var(--sl-color-hairline);
+		color: var(--sl-color-gray-2);
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1.1rem;
+		margin-top: 1.75rem;
+		font-size: var(--sl-text-sm);
+	}
+	.links a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		text-decoration: none;
+	}
+	.cta {
+		padding: 0.5rem 0.95rem;
+		border-radius: 0.6rem;
+		font-weight: 600;
+		color: var(--sl-color-black);
+		background: var(--sl-color-white);
+		transition: transform 0.15s ease;
+	}
+	.cta:hover { transform: translateX(2px); color: var(--sl-color-black); }
+	.ext { color: var(--sl-color-gray-3); }
+	.ext:hover { color: var(--sl-color-white); }
+</style>

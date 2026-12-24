@@ -15,10 +15,8 @@ export default defineConfig({
       description:
         "Software engineer at Guidewire Software. Builder of open-source tools, CLIs, and developer infrastructure.",
       logo: {
-        light: "./src/assets/logo.svg",
-        dark: "./src/assets/logo-dark.svg",
-        replacesTitle: true,
-        alt: "Jalen Bridges",
+        src: "./src/assets/logo.svg",
+        alt: "",
       },
       favicon: "/favicon.svg",
       social: [
@@ -41,6 +39,7 @@ export default defineConfig({
       components: {
         Footer: "./src/components/SiteFooter.astro",
         Header: "./src/components/Header.astro",
+        Hero: "./src/components/Hero.astro",
       },
       customCss: ["./src/styles/custom.css"],
       sidebar: [
@@ -50,7 +49,6 @@ export default defineConfig({
           items: [
             { label: "Hyve", link: "/projects/hyve/" },
             { label: "Krawlpass", link: "/projects/krawlpass/" },
-            { label: "React Native AdMob", link: "/projects/react-native-admob/" },
             { label: "Miscellaneous", link: "/projects/miscellaneous/" },
           ],
         },

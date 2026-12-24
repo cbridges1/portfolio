@@ -1,0 +1,126 @@
+---
+/**
+ * A macOS-style terminal window. Each line is either a command (rendered
+ * with a prompt) or output. Lines fade in one after another when `animate`
+ * is set; reduced-motion users get the finished state immediately.
+ */
+export type TerminalLine = { cmd?: string; out?: string; tone?: "ok" | "dim" | "accent" };
+
+interface Props {
+	title?: string;
+	lines: TerminalLine[];
+	animate?: boolean;
+	compact?: boolean;
+	class?: string;
+}
+
+const { title = "zsh", lines, animate = false, compact = false, class: className } = Astro.props;
+---
+
+<figure
+	class:list={["terminal not-content", { "terminal--animate": animate, "terminal--compact": compact }, className]}
+	aria-label={`Terminal session: ${title}`}
+>
+	<div class="terminal-bar" aria-hidden="true">
+		<span class="terminal-dot"></span>
+		<span class="terminal-dot"></span>
+		<span class="terminal-dot"></span>
+		<span class="terminal-title">{title}</span>
+	</div>
+	<div class="terminal-body">
+		{
+			lines.map((line, i) => (
+				<div class:list={["terminal-line", line.tone && `tone-${line.tone}`]} style={`--i:${i}`}>
+					{line.cmd !== undefined ? (
+						<span class="terminal-prompt" aria-hidden="true">$</span><code class="terminal-cmd">{line.cmd}</code>
+					) : (
+						<span class="terminal-out">{line.out}</span>
+					)}
+				</div>
+			))
+		}
+	</div>
+</figure>
+
+<style>
+	.terminal {
+		margin: 0;
+		border-radius: 0.9rem;
+		overflow: hidden;
+		background: #0d1110;
+		border: 1px solid hsl(150 20% 20% / 0.6);
+		box-shadow:
+			0 1px 0 hsl(0 0% 100% / 0.04) inset,
+			0 30px 60px -20px rgb(0 0 0 / 0.55),
+			0 12px 24px -12px rgb(0 0 0 / 0.4);
+		font-family: var(--jb-font-mono);
+		color: #d7e2dc;
+		text-align: start;
+	}
+	.terminal-bar {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.7rem 0.9rem;
+		background: linear-gradient(#171d1b, #121715);
+		border-bottom: 1px solid hsl(150 15% 18%);
+	}
+	.terminal-dot {
+		width: 0.7rem;
+		height: 0.7rem;
+		border-radius: 50%;
+		background: #ff5f57;
+	}
+	.terminal-dot:nth-child(2) { background: #febc2e; }
+	.terminal-dot:nth-child(3) { background: #28c840; }
+	.terminal-title {
+		margin-inline: auto;
+		padding-inline-end: 2.4rem;
+		font-size: 0.75rem;
+		color: #7d8b85;
+	}
+	.terminal-body {
+		margin: 0;
+		padding: 1rem 1.15rem 1.2rem;
+		font-size: 0.8rem;
+		line-height: 1.7;
+		overflow-x: auto;
+		background: transparent;
+		border: 0;
+	}
+	.terminal--compact .terminal-body {
+		font-size: 0.72rem;
+		padding: 0.85rem 1rem 1rem;
+	}
+	.terminal-body code {
+		font: inherit;
+		background: none;
+		border: 0;
+		padding: 0;
+		margin: 0;
+	}
+	.terminal-line {
+		display: flex;
+		gap: 1ch;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+	.terminal-prompt { color: #3ddc84; user-select: none; }
+	.terminal-cmd { color: #f2f7f4; }
+	.terminal-out { color: #8a9a93; }
+	.tone-ok .terminal-out { color: #3ddc84; }
+	.tone-accent .terminal-out { color: #7fd8ff; }
+	.tone-dim .terminal-out { color: #5d6b65; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.terminal--animate .terminal-line {
+			opacity: 0;
+			animation: terminal-in 0.35s ease-out forwards;
+			animation-delay: calc(var(--i) * 0.22s + 0.3s);
+		}
+	}
+	@keyframes terminal-in {
+		from { opacity: 0; transform: translateY(3px); }
+		to { opacity: 1; transform: none; }
+	}
+</style>

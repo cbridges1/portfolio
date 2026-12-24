@@ -3,13 +3,20 @@ title: Krawlpass
 description: Location app for iPhone, Android and the web — drop markers, record and follow routes, works with no signal. React and Capacitor app, Cloudflare Workers API, admin portal
 ---
 
+import { LinkButton } from "@astrojs/starlight/components";
+import ScreenshotGallery from "../../../components/ScreenshotGallery.astro";
+import VideoDemos from "../../../components/VideoDemos.astro";
+import { krawlpassScreens, krawlpassVideos } from "../../../data/projects";
+
 **Location app for iPhone, Android and the web** — version 1.0.1 is live on the App Store and Google Play.
 
-**Website:** [krawlpass.com](https://krawlpass.com)
-**App Store:** [Krawlpass on the App Store](https://apps.apple.com/us/app/krawlpass/id6815072590)
-**Google Play:** [Krawlpass on Google Play](https://play.google.com/store/apps/details?id=com.krawlpass.app)
+<div class="project-links">
+	<LinkButton href="https://apps.apple.com/us/app/krawlpass/id6815072590" icon="apple" iconPlacement="start">App Store</LinkButton>
+	<LinkButton href="https://play.google.com/store/apps/details?id=com.krawlpass.app" icon="external" variant="secondary">Google Play</LinkButton>
+	<LinkButton href="https://krawlpass.com" icon="external" variant="minimal">krawlpass.com</LinkButton>
+</div>
 
----
+<ScreenshotGallery shots={krawlpassScreens} label="Krawlpass screenshots" />
 
 ## Overview
 
@@ -24,6 +31,10 @@ Accounts, sync, live sharing, Premium and an admin portal are built too. They're
 - **Follow a route.** Navigate a saved krawl with progress along it (distance done and to go, finish time), or get directions to its start.
 - **Works with no signal.** The app and its data live on the phone, and map tiles you've viewed are cached for offline use.
 - **Yours to keep.** Import and export GPX files, and hide a krawl's path while keeping its markers.
+
+### See it working
+
+<VideoDemos videos={krawlpassVideos} />
 
 Built, but switched off in the store apps:
 
@@ -56,7 +67,7 @@ Built, but switched off in the store apps:
 
 ## How it got here
 
-Krawlpass started in April 2026. The first MVP landed at the end of May, with markers, krawls and RevenueCat subscriptions. A redesign in June reshaped it into four tabs (Map, Krawls, Saved, Profile), with recording and route actions on the map.
+Krawlpass started in 2020, as early hand-written versions of the idea. The current app began in April 2026, and its first MVP landed at the end of May, with markers, krawls and RevenueCat subscriptions. A redesign in June reshaped it into four tabs (Map, Krawls, Saved, Profile), with recording and route actions on the map.
 
 Accounts, sync and live sharing followed over the summer. As the store release got close, the question changed from "what can it do" to "what's the smallest thing worth shipping". Version 1.0.1 reached the App Store and Google Play at the end of November 2026.
 
