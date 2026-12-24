@@ -1,8 +1,48 @@
 ---
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
-import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+import { Icon } from "@astrojs/starlight/components";
+import ProjectShowcase from "../components/ProjectShowcase.astro";
+import Terminal from "../components/Terminal.astro";
+import VideoDemos from "../components/VideoDemos.astro";
+import { Image } from "astro:assets";
+import { featured, hyveSession, krawlpassScreens, krawlpassVideos } from "../data/projects";
 
 const base = import.meta.env.BASE_URL;
+
+const stack = [
+	{ title: "Languages", icon: "laptop", items: ["TypeScript", "JavaScript", "Go", "Java", "Swift", "Shell"] },
+	{
+		title: "Platform & Infrastructure",
+		icon: "server",
+		items: ["Kubernetes", "Cluster API", "Fleet", "Crossplane", "KubeVela", "AWS EKS", "GCP", "Cloudflare Workers", "Docker", "Helm"],
+	},
+	{
+		title: "Frameworks",
+		icon: "rocket",
+		items: ["React", "React Native", "Capacitor", "Node.js", "Hono", "Express", "Next.js", "Astro", "Spring Boot"],
+	},
+] as const;
+
+const more = [
+	{
+		name: "Acsys",
+		desc: "Self-hosted headless CMS with a REST API and React admin. 52★ on GitHub.",
+		tag: "Node.js · React",
+		href: `${base}projects/miscellaneous/#acsys`,
+	},
+	{
+		name: "Portainer CLI",
+		desc: "Manage Portainer stacks and containers from scripts and CI.",
+		tag: "Go",
+		href: `${base}projects/miscellaneous/#portainer-cli`,
+	},
+	{
+		name: "React Native AdMob",
+		desc: "Native Advanced Ads rendered with true Android views.",
+		tag: "Java · React Native",
+		href: `${base}projects/miscellaneous/#react-native-admob-native-ads`,
+	},
+];
 ---
 
 <StarlightPage
@@ -14,57 +54,312 @@ const base = import.meta.env.BASE_URL;
 		template: "splash",
 		hero: {
 			title: "Jalen Bridges",
-			tagline: "Platform engineer at Guidewire Software. Builder of Kubernetes infrastructure, developer platforms, and open-source CLIs.",
+			tagline:
+				"I build Kubernetes platforms, mobile apps, and the tooling around them — CLIs, admin portals, release pipelines and libraries.",
 			actions: [
-				{ text: "View Portfolio", link: `${base}about/`, icon: "right-arrow", variant: "primary" },
-				{ text: "Resume", link: `${base}resume/`, icon: "document" },
-				{ text: "GitHub", link: "https://github.com/cbridges1", icon: "external" },
+				{ text: "See my work", link: "#work", icon: "down-arrow", variant: "primary" },
+				{ text: "Resume", link: `${base}resume/`, icon: "document", variant: "secondary" },
+				{ text: "GitHub", link: "https://github.com/cbridges1", icon: "github", variant: "minimal" },
 			],
 		},
 	}}
 >
-	<h2>Featured Projects</h2>
-	<CardGrid>
-		<LinkCard
-			title="Hyve — Kubernetes cluster platform"
-			href={`${base}projects/hyve/`}
-			description="Builds clusters from templates with Cluster API, delivers apps with Fleet, and gives one sign-in to every cluster. Go CLI, controller and React UI."
-		/>
-		<LinkCard
-			title="Krawlpass — Location app"
-			href={`${base}projects/krawlpass/`}
-			description="Drop markers, record and follow routes, works with no signal. Live on the App Store and Google Play. React and Capacitor app, Cloudflare Workers API."
-		/>
-		<LinkCard
-			title="React Native AdMob"
-			href={`${base}projects/react-native-admob/`}
-			description="Native ad rendering library for React Native using Android native views and Google AdMob."
-		/>
-	</CardGrid>
-	<p>
-		Smaller and older projects are on the <a href={`${base}projects/miscellaneous/`}>Miscellaneous</a> page.
-	</p>
+	<div class="home not-content">
+		<section id="work" class="home-section">
+			<header class="section-head">
+				<p class="section-kicker">Selected work</p>
+				<h2>Two products, shipped and running</h2>
+				<p>One in the App Store and Google Play, one running my home lab in production.</p>
+			</header>
 
-	<h2>Tech Stack</h2>
-	<CardGrid cols={3}>
-		<Card title="Languages" icon="laptop">
-			JavaScript · TypeScript · Go · Java · Shell
-		</Card>
-		<Card title="Platform &amp; Infrastructure" icon="server">
-			Kubernetes (Crossplane, KubeVela, Cluster API, Fleet) · AWS (EKS, Aurora, Secrets Manager) · GCP · Cloudflare Workers · Docker · Nginx
-		</Card>
-		<Card title="Frameworks" icon="puzzle">
-			React · React Native · Capacitor · Node.js · Hono · Express · Next.js · Astro · Spring Boot
-		</Card>
-	</CardGrid>
+			<ProjectShowcase {...featured.krawlpass} theme="krawl">
+				<div class="phones">
+					{
+						[krawlpassScreens[1], krawlpassScreens[0], krawlpassScreens[2]].map((shot, i) => (
+							<Image
+								src={shot.src}
+								alt={shot.alt}
+								widths={[200, 320, 440]}
+								sizes="(max-width: 52rem) 30vw, 180px"
+								class:list={["phone", `phone-${i}`]}
+							/>
+						))
+					}
+				</div>
+			</ProjectShowcase>
 
-	<h2>Currently</h2>
-	<p>
-		Platform engineer at <strong>Guidewire Software</strong>, building Kubernetes-based
-		developer tooling and infrastructure for the insurance industry.
-	</p>
-	<p>
-		Open-source contributor — see <a href="https://github.com/cbridges1">github.com/cbridges1</a> for
-		active projects, or view the full <a href={`${base}resume/`}>resume</a>.
-	</p>
+			<ProjectShowcase {...featured.hyve} theme="hyve" flip>
+				<Terminal title="hyve — zsh" lines={hyveSession} />
+			</ProjectShowcase>
+		</section>
+
+		<section class="home-section">
+			<header class="section-head">
+				<p class="section-kicker">In action</p>
+				<h2>Krawlpass, recorded on device</h2>
+				<p>
+					Android screen recordings: background GPS recording with its notification, and following a
+					saved route.
+				</p>
+			</header>
+			<VideoDemos videos={krawlpassVideos} />
+		</section>
+
+		<section class="home-section">
+			<header class="section-head">
+				<p class="section-kicker">Toolbox</p>
+				<h2>What I build with</h2>
+			</header>
+			<div class="stack">
+				{
+					stack.map((group) => (
+						<div class="stack-group">
+							<h3>
+								<Icon name={group.icon} size="1.1rem" />
+								{group.title}
+							</h3>
+							<ul>
+								{group.items.map((item) => (
+									<li>{item}</li>
+								))}
+							</ul>
+						</div>
+					))
+				}
+			</div>
+			<p class="section-more">
+				<a href={`${base}skills/`}>All skills <Icon name="right-arrow" size="0.95rem" /></a>
+			</p>
+		</section>
+
+		<section class="home-section">
+			<header class="section-head">
+				<p class="section-kicker">Also built</p>
+				<h2>Smaller and older projects</h2>
+			</header>
+			<div class="more">
+				{
+					more.map((p) => (
+						<a class="more-card" href={p.href}>
+							<span class="more-tag">{p.tag}</span>
+							<strong>{p.name}</strong>
+							<span class="more-desc">{p.desc}</span>
+							<Icon name="right-arrow" size="1rem" class="more-arrow" />
+						</a>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="home-section cta">
+			<div>
+				<p class="section-kicker">Currently</p>
+				<h2>Platform engineer at Guidewire Software</h2>
+				<p>
+					Building Kubernetes-based developer tooling and cloud infrastructure for the insurance
+					industry. Side projects ship on nights and weekends.
+				</p>
+			</div>
+			<div class="cta-actions">
+				<a class="btn btn-primary" href={`${base}resume/`}>
+					<Icon name="document" size="1.05rem" /> View resume
+				</a>
+				<a class="btn" href={`${base}about/`}>About me</a>
+			</div>
+		</section>
+	</div>
 </StarlightPage>
+
+<style>
+	.home {
+		padding-bottom: 2rem;
+	}
+	.home-section {
+		margin-top: 6rem;
+		scroll-margin-top: calc(var(--sl-nav-height) + 1.5rem);
+	}
+	.home-section:first-child {
+		margin-top: 4rem;
+	}
+	.section-head {
+		max-width: 38rem;
+		margin-bottom: 2rem;
+	}
+	.section-kicker {
+		margin: 0 0 0.6rem;
+		font-family: var(--jb-font-mono);
+		font-size: var(--sl-text-xs);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--sl-color-accent);
+	}
+	.home h2 {
+		margin: 0;
+		font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+		font-weight: 700;
+		letter-spacing: -0.035em;
+		line-height: 1.15;
+		color: var(--sl-color-white);
+	}
+	.section-head > p:not(.section-kicker),
+	.cta p:not(.section-kicker) {
+		margin: 0.75rem 0 0;
+		color: var(--sl-color-gray-3);
+		line-height: 1.6;
+	}
+
+	/* Krawlpass phone fan */
+	.phones {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+	}
+	.phones :global(.phone) {
+		width: 36%;
+		max-width: 11rem;
+		height: auto;
+		filter: drop-shadow(0 20px 30px rgb(0 0 0 / 0.4));
+		transition: transform 0.35s ease;
+	}
+	.phones :global(.phone-0) { transform: rotate(-7deg) translate(18%, 6%); }
+	.phones :global(.phone-1) { position: relative; z-index: 1; width: 40%; }
+	.phones :global(.phone-2) { transform: rotate(7deg) translate(-18%, 6%); }
+	:global(.showcase:hover) .phones :global(.phone-0) { transform: rotate(-9deg) translate(12%, 4%); }
+	:global(.showcase:hover) .phones :global(.phone-2) { transform: rotate(9deg) translate(-12%, 4%); }
+	:global(.showcase:hover) .phones :global(.phone-1) { transform: translateY(-4px); }
+
+	/* Toolbox */
+	.stack {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: 1rem;
+	}
+	.stack-group {
+		padding: 1.25rem 1.25rem 1.4rem;
+		border-radius: 1rem;
+		border: 1px solid var(--sl-color-hairline);
+		background: var(--jb-surface);
+	}
+	.stack-group h3 {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0 0 1rem;
+		font-size: var(--sl-text-base);
+		font-weight: 600;
+		color: var(--sl-color-white);
+	}
+	.stack-group h3 :global(svg) { color: var(--sl-color-accent); }
+	.stack-group ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+	.stack-group li {
+		font-size: var(--sl-text-sm);
+		padding: 0.25rem 0.65rem;
+		border-radius: 999px;
+		background: var(--jb-surface-2);
+		border: 1px solid var(--sl-color-hairline);
+		color: var(--sl-color-gray-2);
+	}
+	.section-more {
+		margin: 1.25rem 0 0;
+		font-size: var(--sl-text-sm);
+	}
+	.section-more a,
+	.more-card {
+		text-decoration: none;
+	}
+	.section-more a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		color: var(--sl-color-gray-2);
+	}
+	.section-more a:hover { color: var(--sl-color-white); }
+
+	/* Also built */
+	.more {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: 1rem;
+	}
+	.more-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		padding: 1.25rem 1.25rem 1.4rem;
+		border-radius: 1rem;
+		border: 1px solid var(--sl-color-hairline);
+		background: var(--jb-surface);
+		color: var(--sl-color-gray-3);
+		transition: border-color 0.2s ease, transform 0.2s ease;
+	}
+	.more-card:hover {
+		border-color: var(--sl-color-gray-4);
+		transform: translateY(-2px);
+	}
+	.more-card strong {
+		font-size: var(--sl-text-lg);
+		color: var(--sl-color-white);
+	}
+	.more-tag {
+		font-family: var(--jb-font-mono);
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-accent);
+	}
+	.more-desc { font-size: var(--sl-text-sm); line-height: 1.55; }
+	.more-card :global(.more-arrow) {
+		position: absolute;
+		top: 1.25rem;
+		right: 1.25rem;
+		transition: transform 0.2s ease;
+	}
+	.more-card:hover :global(.more-arrow) { transform: translateX(3px); color: var(--sl-color-white); }
+
+	/* Closing CTA */
+	.cta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem 2rem;
+		padding: 2.25rem;
+		border-radius: 1.25rem;
+		border: 1px solid var(--sl-color-hairline);
+		background:
+			radial-gradient(40rem 14rem at 100% 0%, var(--jb-accent-glow), transparent 70%),
+			var(--jb-surface);
+	}
+	.cta > div:first-child { max-width: 34rem; }
+	.cta-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.6rem 1.1rem;
+		border-radius: 0.6rem;
+		font-weight: 600;
+		text-decoration: none;
+		color: var(--sl-color-white);
+		border: 1px solid var(--sl-color-gray-5);
+		transition: transform 0.15s ease, border-color 0.15s ease;
+	}
+	.btn:hover { transform: translateY(-1px); border-color: var(--sl-color-gray-3); color: var(--sl-color-white); }
+	.btn-primary {
+		background: var(--sl-color-white);
+		border-color: var(--sl-color-white);
+		color: var(--sl-color-black);
+	}
+	.btn-primary:hover { color: var(--sl-color-black); }
+</style>

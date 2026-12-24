@@ -1,6 +1,6 @@
 ---
 title: Miscellaneous
-description: Smaller and older side projects — a headless CMS and a Portainer command-line tool
+description: Smaller and older side projects — a headless CMS, a Portainer command-line tool and a React Native ads library
 ---
 
 Smaller and older projects, kept here for reference.
@@ -37,3 +37,19 @@ Portainer CLI wraps the Portainer API so Docker environments can be managed from
 - Single compiled binary, no runtime dependencies
 
 **Stack** — Go
+
+---
+
+## React Native AdMob Native Ads
+
+**A library for rendering AdMob Native Advanced Ads** in React Native apps using true native views.
+
+**GitHub:** [github.com/cbridges1/react-native-admob-native-ads](https://github.com/cbridges1/react-native-admob-native-ads)
+
+Unlike banner-based ad solutions, this library renders ads with native Android view components, giving full layout control while staying within AdMob's rules. It bridges the React Native JS layer and the native AdMob SDK.
+
+- Native view rendering for AdMob Native Advanced Ads
+- Flexible ad layout through React Native components
+- Compatible with EAS Build (Expo Application Services)
+
+**Stack** — Java (Android native module), React Native bridge, Google AdMob (Android)

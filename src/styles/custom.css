@@ -1,119 +1,164 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap");
 
-/* Monochrome, Mintlify-style theme — matches hyve-docs' custom.css so the
-   portfolio and the project docs read as one design system. Grays are
-   de-hued (saturation 0) instead of Starlight's default blue-tinted grayscale. */
+/* Near-monochrome theme with one cool accent. Grays are de-hued so the
+   project colours (Hyve green, Krawlpass blue) carry the colour on the page.
+   --jb-* tokens are this site's own; --sl-* override Starlight's. */
 
 :root {
-  --sl-font: "Inter", system-ui, -apple-system, sans-serif;
-  --sl-text-h1: 2.75rem;
+  --sl-font: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  --sl-font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --jb-font-mono: var(--sl-font-mono);
+  --sl-text-h1: 2.6rem;
+  --sl-line-height: 1.7;
 
-  --sl-color-white: hsl(0, 0%, 100%);
-  --sl-color-gray-1: hsl(0, 0%, 93%);
-  --sl-color-gray-2: hsl(0, 0%, 78%);
-  --sl-color-gray-3: hsl(0, 0%, 61%);
-  --sl-color-gray-4: hsl(0, 0%, 42%);
-  --sl-color-gray-5: hsl(0, 0%, 26%);
-  --sl-color-gray-6: hsl(0, 0%, 15%);
-  --sl-color-black: hsl(0, 0%, 6%);
+  --sl-color-white: hsl(0, 0%, 98%);
+  --sl-color-gray-1: hsl(0, 0%, 92%);
+  --sl-color-gray-2: hsl(0, 0%, 76%);
+  --sl-color-gray-3: hsl(0, 0%, 58%);
+  --sl-color-gray-4: hsl(0, 0%, 40%);
+  --sl-color-gray-5: hsl(0, 0%, 24%);
+  --sl-color-gray-6: hsl(0, 0%, 12%);
+  --sl-color-black: hsl(240, 6%, 4%);
 
-  --sl-color-accent-low: hsl(0, 0%, 22%);
-  --sl-color-accent: #ffffff;
-  --sl-color-accent-high: #ffffff;
-  --sl-color-hover: #9c9c9c;
+  --sl-color-accent-low: hsl(228, 45%, 16%);
+  --sl-color-accent: hsl(226, 100%, 76%);
+  --sl-color-accent-high: hsl(226, 100%, 88%);
+  --sl-color-text-accent: var(--sl-color-accent);
+  --sl-color-hover: var(--sl-color-white);
 
   --sl-color-bg: var(--sl-color-black);
-  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-bg-nav: hsl(240 6% 4% / 0.72);
   --sl-color-bg-sidebar: var(--sl-color-black);
-  --sl-color-hairline: hsl(0, 0%, 20%);
-  --sl-color-hairline-light: hsl(0, 0%, 20%);
+  --sl-color-hairline: hsl(0, 0%, 15%);
+  --sl-color-hairline-light: hsl(0, 0%, 18%);
   --sl-color-hairline-shade: var(--sl-color-black);
-}
 
-/* Starlight widens --sl-content-width on pages without a sidebar (template:
-   splash, i.e. the homepage). Give the homepage a middle-ground width of its
-   own rather than the default 67.5rem, which sprawls too wide for cards. */
-:root:not([data-has-sidebar]) {
-  --sl-content-width: 60rem;
+  --jb-surface: hsl(240 5% 100% / 0.025);
+  --jb-surface-2: hsl(240 5% 100% / 0.04);
+  --jb-grid: hsl(0 0% 100% / 0.045);
+  --jb-accent-glow: hsl(226 100% 70% / 0.14);
+  --jb-hyve: #3ddc84;
+  --jb-hyve-glow: hsl(150 70% 45% / 0.2);
+  --jb-krawl: #7fb0ff;
+  --jb-krawl-glow: hsl(215 80% 60% / 0.22);
 }
 
 :root[data-theme="light"] {
-  --sl-color-white: hsl(0, 0%, 6%);
+  --sl-color-white: hsl(240, 6%, 8%);
   --sl-color-gray-1: hsl(0, 0%, 15%);
-  --sl-color-gray-2: hsl(0, 0%, 26%);
+  --sl-color-gray-2: hsl(0, 0%, 28%);
   --sl-color-gray-3: hsl(0, 0%, 42%);
-  --sl-color-gray-4: hsl(0, 0%, 61%);
-  --sl-color-gray-5: hsl(0, 0%, 85%);
+  --sl-color-gray-4: hsl(0, 0%, 60%);
+  --sl-color-gray-5: hsl(0, 0%, 84%);
   --sl-color-gray-6: hsl(0, 0%, 95%);
   --sl-color-gray-7: hsl(0, 0%, 98%);
   --sl-color-black: hsl(0, 0%, 100%);
 
-  --sl-color-accent-low: hsl(0, 0%, 90%);
-  --sl-color-accent: #000000;
-  --sl-color-accent-high: #000000;
-  --sl-color-text-accent: #000000;
-  --sl-color-hover: #9c9c9c;
+  --sl-color-accent-low: hsl(228, 100%, 94%);
+  --sl-color-accent: hsl(230, 70%, 50%);
+  --sl-color-accent-high: hsl(232, 70%, 32%);
+  --sl-color-text-accent: var(--sl-color-accent);
+  --sl-color-hover: var(--sl-color-white);
 
   --sl-color-bg: var(--sl-color-black);
-  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-bg-nav: hsl(0 0% 100% / 0.75);
   --sl-color-bg-sidebar: var(--sl-color-black);
   --sl-color-hairline: hsl(0, 0%, 90%);
   --sl-color-hairline-light: hsl(0, 0%, 92%);
   --sl-color-hairline-shade: hsl(0, 0%, 90%);
+
+  --jb-surface: hsl(240 10% 20% / 0.025);
+  --jb-surface-2: hsl(240 10% 20% / 0.045);
+  --jb-grid: hsl(240 10% 10% / 0.05);
+  --jb-accent-glow: hsl(230 90% 60% / 0.12);
+  --jb-hyve: #138a4b;
+  --jb-hyve-glow: hsl(150 70% 45% / 0.18);
+  --jb-krawl: #2f6fd6;
+  --jb-krawl-glow: hsl(215 80% 60% / 0.2);
 }
 
-/* Rounder, weightier buttons */
+/* Homepage (splash, no sidebar): a comfortable landing-page width. */
+:root:not([data-has-sidebar]) {
+  --sl-content-width: 72rem;
+}
+
+::selection {
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-white);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Frosted sticky header */
+header.header {
+  border-bottom: 1px solid var(--sl-color-hairline) !important;
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+}
+
+/* Buttons */
 .sl-link-button {
   border-radius: 0.6rem !important;
   font-weight: 600;
-  padding: 0.5rem 1.1rem !important;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  padding: 0.55rem 1.15rem !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
-@media (min-width: 50rem) {
-  .sl-link-button {
-    padding: 0.55rem 1.2rem !important;
-  }
+.sl-link-button.primary {
+  background: var(--sl-color-white) !important;
+  border-color: var(--sl-color-white) !important;
+  color: var(--sl-color-black) !important;
 }
 .sl-link-button.primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 24px -6px var(--jb-accent-glow), 0 0 0 4px var(--sl-color-accent-low);
+}
+.sl-link-button.secondary {
+  border-color: var(--sl-color-gray-5) !important;
+  color: var(--sl-color-white) !important;
 }
 .sl-link-button.secondary:hover {
   transform: translateY(-1px);
+  border-color: var(--sl-color-gray-3) !important;
+}
+.sl-link-button.minimal {
+  color: var(--sl-color-gray-2) !important;
+}
+.sl-link-button.minimal:hover {
+  color: var(--sl-color-white) !important;
 }
 
-/* Hero spacing/typography */
-.hero {
-  padding-block: 3rem 2rem;
+/* Homepage: the custom hero sits flush; drop Starlight's splash padding. */
+:root:not([data-has-sidebar]) .content-panel:first-of-type {
+  border-top: none;
 }
-.hero h1 {
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-.hero .tagline {
-  font-size: 1.25rem;
-  opacity: 0.75;
+[data-has-hero] .content-panel + .content-panel {
+  border-top: none;
+  padding-top: 0;
 }
 
-/* Sidebar: subtle rounded highlight on the active/hovered link.
-   Background and text color are set together explicitly — leaving one to
-   fall back to --sl-color-text-invert resolves to the same value as
-   --sl-color-accent-low in dark mode, making the active item's text
-   invisible against its own highlight. */
+/* Sidebar: rounded highlight on the active/hovered link. Background and
+   text colour are set together — leaving one to fall back would make the
+   active item's text invisible against its highlight in dark mode. */
 nav.sidebar a {
-  border-radius: 0.4rem;
+  border-radius: 0.45rem;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 nav.sidebar a[aria-current="page"] {
   background-color: var(--sl-color-accent-low) !important;
-  color: var(--sl-color-white) !important;
+  color: var(--sl-color-accent-high) !important;
   font-weight: 600;
 }
-nav.sidebar a:hover {
-  color: var(--sl-color-hover);
+:root[data-theme="light"] nav.sidebar a[aria-current="page"] {
+  color: var(--sl-color-accent) !important;
 }
-
-header.header {
-  border-bottom: 1px solid var(--sl-color-hairline) !important;
+nav.sidebar a:not([aria-current="page"]):hover {
+  color: var(--sl-color-white);
+  background-color: var(--jb-surface-2);
 }
 
 /* Header persistent link */
@@ -123,51 +168,112 @@ header.header {
   gap: 0.35rem;
   font-size: var(--sl-text-sm);
   font-weight: 600;
-  color: var(--sl-color-text);
+  color: var(--sl-color-gray-2);
   text-decoration: none;
   white-space: nowrap;
-  padding: 0.4rem 0;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.5rem;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 .docs-header-link:hover {
-  color: var(--sl-color-hover);
+  color: var(--sl-color-white);
+  border-color: var(--sl-color-gray-4);
 }
 .docs-header-link svg {
   width: 1em;
   height: 1em;
 }
 
-/* Code blocks: slightly more rounded corners */
+/* Code blocks */
 .expressive-code .frame {
-  border-radius: 0.6rem;
+  border-radius: 0.75rem;
   overflow: hidden;
 }
 
-/* Unify card corner rounding — Starlight's <Card> ships square corners while
-   <LinkCard> ships 0.5rem, which reads as inconsistent side by side. */
+/* Cards: consistent rounding and a subtle surface. */
 .card,
 .sl-link-card {
-  border-radius: 0.6rem;
+  border-radius: 0.85rem;
   overflow: hidden;
+  border-color: var(--sl-color-hairline) !important;
+  background: var(--jb-surface);
+  transition: border-color 0.2s ease;
+}
+.card:hover,
+.sl-link-card:hover {
+  border-color: var(--sl-color-gray-5) !important;
 }
 
-/* Headings a touch tighter */
+/* Docs typography */
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+  letter-spacing: -0.025em;
+}
 .sl-markdown-content h2 {
   font-weight: 700;
-  letter-spacing: -0.01em;
-  margin-top: 2.5rem;
+  margin-top: 2.75rem;
+}
+.sl-markdown-content a:not(.not-content *) {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.sl-markdown-content hr {
+  border-color: var(--sl-color-hairline);
+  margin-block: 2.5rem;
+}
+.sl-markdown-content table {
+  border-radius: 0.6rem;
 }
 
-/* Homepage (template: splash) only — center section headings and add
-   breathing room between sections so it reads as a landing page. */
-:root:not([data-has-sidebar]) .sl-markdown-content h2 {
-  text-align: center;
-  font-size: var(--sl-text-3xl);
-  margin-top: 4.5rem;
-  margin-bottom: 0.5rem;
+h1#_top {
+  font-weight: 700;
+  letter-spacing: -0.035em;
 }
-:root:not([data-has-sidebar]) .sl-markdown-content > h2 + p {
-  text-align: center;
-  color: var(--sl-color-gray-3);
-  max-width: 40rem;
-  margin-inline: auto;
+
+/* Project pages: link buttons and the lead visual under the intro. */
+.sl-markdown-content .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+.sl-markdown-content .project-links .sl-link-button {
+  margin: 0;
+  font-size: var(--sl-text-sm);
+}
+.sl-markdown-content .project-media {
+  margin-block: 2rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid var(--sl-color-hairline);
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 100%, var(--jb-hyve-glow), transparent 70%),
+    var(--jb-surface);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Site title: the logo mark plus the name set in the site font. */
+.site-title {
+  gap: 0.6rem;
+  font-size: var(--sl-text-lg);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--sl-color-white);
+}
+.site-title img {
+  height: 1.9rem;
+  width: auto;
+  transition: transform 0.2s ease;
+}
+.site-title:hover img {
+  transform: rotate(-6deg) scale(1.05);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-title:hover img { transform: none; }
 }

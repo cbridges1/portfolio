@@ -1,0 +1,230 @@
+---
+// Replaces Starlight's Hero (only the homepage sets `hero`). Two columns:
+// intro + actions on the left, a collage of the two featured projects on
+// the right — a Krawlpass phone screen over a Hyve terminal session.
+import { Image } from "astro:assets";
+import { LinkButton } from "@astrojs/starlight/components";
+import Terminal from "./Terminal.astro";
+import { hyveSession, krawlpassScreens } from "../data/projects";
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero || {};
+const base = import.meta.env.BASE_URL;
+
+const facts = [
+	{ value: "2", label: "products shipped & running" },
+	{ value: "iOS · Android", label: "Krawlpass 1.0 in both stores" },
+	{ value: "~50k", label: "lines of Go in Hyve" },
+];
+---
+
+<section class="home-hero not-content">
+	<div class="hero-bg" aria-hidden="true"></div>
+	<div class="hero-copy">
+		<p class="eyebrow">
+			<span class="pulse" aria-hidden="true"></span>
+			Platform engineer at Guidewire Software
+		</p>
+		<h1 id="_top" data-page-title set:html={title} />
+		{tagline && <p class="tagline" set:html={tagline} />}
+		{
+			actions.length > 0 && (
+				<div class="actions">
+					{actions.map(({ icon, link: href, text, variant }) => (
+						<LinkButton {href} {variant} icon={icon?.name}>
+							{text}
+						</LinkButton>
+					))}
+				</div>
+			)
+		}
+		<dl class="facts">
+			{
+				facts.map((f) => (
+					<div>
+						<dt>{f.label}</dt>
+						<dd>{f.value}</dd>
+					</div>
+				))
+			}
+		</dl>
+	</div>
+
+	<div class="hero-art" aria-hidden="true">
+		<a href={`${base}projects/hyve/`} class="art-terminal" tabindex="-1">
+			<Terminal title="hyve — zsh" lines={hyveSession.filter((l) => l.cmd)} animate compact />
+		</a>
+		<a href={`${base}projects/krawlpass/`} class="art-phone" tabindex="-1">
+			<Image
+				src={krawlpassScreens[0].src}
+				alt=""
+				widths={[280, 420, 560]}
+				sizes="(max-width: 50rem) 40vw, 260px"
+				loading="eager"
+				fetchpriority="high"
+			/>
+		</a>
+	</div>
+</section>
+
+<style>
+	.home-hero {
+		position: relative;
+		display: grid;
+		gap: 2.5rem;
+		align-items: center;
+		padding-block: 2.5rem 1rem;
+	}
+	@media (min-width: 60rem) {
+		.home-hero {
+			grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+			gap: 3rem;
+			padding-block: 4.5rem 2rem;
+		}
+	}
+
+	.hero-bg {
+		position: absolute;
+		inset: -6rem calc(50% - 50vw) -2rem;
+		z-index: -1;
+		pointer-events: none;
+		background:
+			radial-gradient(40rem 22rem at 78% 30%, var(--jb-hyve-glow), transparent 70%),
+			radial-gradient(34rem 20rem at 92% 70%, var(--jb-krawl-glow), transparent 70%),
+			radial-gradient(30rem 18rem at 10% 10%, var(--jb-accent-glow), transparent 70%);
+		mask-image: linear-gradient(to bottom, black 70%, transparent);
+	}
+	.hero-bg::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(var(--jb-grid) 1px, transparent 1px),
+			linear-gradient(90deg, var(--jb-grid) 1px, transparent 1px);
+		background-size: 48px 48px;
+		mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, black, transparent);
+	}
+
+	.eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		margin: 0 0 1.25rem;
+		padding: 0.3rem 0.8rem 0.3rem 0.65rem;
+		font-size: var(--sl-text-sm);
+		font-weight: 500;
+		color: var(--sl-color-gray-2);
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 999px;
+		background: var(--jb-surface);
+	}
+	.pulse {
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 50%;
+		background: #3ddc84;
+		box-shadow: 0 0 0 0 rgb(61 220 132 / 0.6);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.pulse { animation: pulse 2.4s infinite; }
+	}
+	@keyframes pulse {
+		70% { box-shadow: 0 0 0 0.45rem rgb(61 220 132 / 0); }
+		100% { box-shadow: 0 0 0 0 rgb(61 220 132 / 0); }
+	}
+
+	h1 {
+		margin: 0;
+		font-size: clamp(2.75rem, 7vw, 4.75rem);
+		line-height: 1;
+		font-weight: 700;
+		letter-spacing: -0.045em;
+		color: var(--sl-color-white);
+		background: linear-gradient(180deg, var(--sl-color-white) 40%, var(--sl-color-gray-3));
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+	.tagline {
+		margin: 1.25rem 0 0;
+		max-width: 34rem;
+		font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+		line-height: 1.6;
+		color: var(--sl-color-gray-2);
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 2rem;
+	}
+
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+		margin: 2.75rem 0 0;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--sl-color-hairline);
+		max-width: 34rem;
+	}
+	.facts div {
+		display: flex;
+		flex-direction: column-reverse;
+		gap: 0.25rem;
+	}
+	.facts dd {
+		margin: 0;
+		font-size: var(--sl-text-xl);
+		font-weight: 650;
+		letter-spacing: -0.02em;
+		color: var(--sl-color-white);
+	}
+	.facts dt {
+		font-size: var(--sl-text-xs);
+		line-height: 1.4;
+		color: var(--sl-color-gray-3);
+	}
+
+	.hero-art {
+		position: relative;
+		min-height: 22rem;
+	}
+	.art-terminal,
+	.art-phone {
+		text-decoration: none;
+	}
+	.art-terminal {
+		display: block;
+		width: 92%;
+		margin-top: 2rem;
+		transform: rotate(-1.5deg);
+	}
+	.art-terminal :global(.terminal-body) {
+		overflow: hidden;
+		min-height: 13rem;
+	}
+	.art-phone {
+		position: absolute;
+		right: 0;
+		bottom: -1.5rem;
+		width: 42%;
+		max-width: 15rem;
+		transform: rotate(4deg);
+		filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.45));
+		transition: transform 0.35s ease;
+	}
+	.art-phone:hover { transform: rotate(2deg) translateY(-6px); }
+	.art-phone img {
+		width: 100%;
+		height: auto;
+		display: block;
+	}
+	@media (max-width: 60rem) {
+		.hero-art { min-height: 0; padding-bottom: 6rem; max-width: 34rem; }
+	}
+	@media (max-width: 30rem) {
+		.facts { grid-template-columns: 1fr 1fr; }
+		.art-phone { width: 46%; bottom: -0.5rem; }
+	}
+</style>

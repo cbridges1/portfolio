@@ -1,0 +1,90 @@
+---
+/**
+ * Portrait phone screen recordings with posters. Videos load nothing until
+ * played (preload="none"), so the page stays light.
+ */
+import type { Video } from "../data/projects";
+
+interface Props {
+	videos: Video[];
+}
+
+const { videos } = Astro.props;
+---
+
+<div class="videos not-content">
+	{
+		videos.map((v) => (
+			<figure class="video-card">
+				<div class="video-frame">
+					<video
+						src={v.src}
+						poster={v.poster}
+						controls
+						muted
+						playsinline
+						preload="none"
+						width="404"
+						height="900"
+						aria-label={v.title}
+					/>
+				</div>
+				<figcaption>
+					<strong>{v.title}</strong>
+					<span>{v.caption}</span>
+				</figcaption>
+			</figure>
+		))
+	}
+</div>
+
+<style>
+	.videos {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: 1.5rem;
+		margin-block: 1.5rem 2rem;
+	}
+	.video-card {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.9rem;
+		padding: 1.25rem 1rem 1.1rem;
+		border-radius: 1rem;
+		border: 1px solid var(--sl-color-hairline);
+		background: var(--jb-surface);
+	}
+	.video-frame {
+		width: min(100%, 15rem);
+		padding: 0.45rem;
+		border-radius: 1.9rem;
+		background: #111;
+		box-shadow:
+			0 0 0 1px hsl(0 0% 100% / 0.08) inset,
+			0 24px 40px -18px rgb(0 0 0 / 0.6);
+	}
+	video {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 404 / 900;
+		border-radius: 1.5rem;
+		background: #000;
+		object-fit: cover;
+	}
+	figcaption {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		text-align: center;
+		max-width: 20rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+	figcaption strong {
+		color: var(--sl-color-white);
+		font-weight: 600;
+	}
+</style>

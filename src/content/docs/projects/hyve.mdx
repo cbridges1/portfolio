@@ -3,25 +3,24 @@ title: Hyve
 description: Kubernetes cluster platform on Cluster API and Fleet — templates, app delivery, sign-in and access, with a Go CLI, controller and React UI
 ---
 
+import { LinkButton } from "@astrojs/starlight/components";
+import Terminal from "../../../components/Terminal.astro";
+import { hyveSession } from "../../../data/projects";
+
 **Kubernetes cluster platform built on Cluster API and Fleet** — release candidate `v1.0.1-rc.7`, running in production on my home-lab cluster.
 
-**Website:** [cbridges1.github.io/hyve-website](https://cbridges1.github.io/hyve-website/)
-**GitHub:** [github.com/cbridges1/hyve](https://github.com/cbridges1/hyve)
+<div class="project-links">
+	<LinkButton href="https://cbridges1.github.io/hyve-website/" icon="open-book" iconPlacement="start">Docs site</LinkButton>
+	<LinkButton href="https://github.com/cbridges1/hyve" icon="github" iconPlacement="start" variant="secondary">GitHub</LinkButton>
+</div>
 
----
+<div class="project-media project-media--hyve">
+	<Terminal title="hyve — from zero to a running cluster" lines={hyveSession} animate />
+</div>
 
 ## Overview
 
 Hyve builds Kubernetes clusters, delivers apps to them, and controls who can reach them. It makes clusters from templates with [Cluster API](https://cluster-api.sigs.k8s.io/) or imports existing ones, delivers workloads with [Fleet](https://fleet.rancher.io/), and runs a host endpoint that users sign in to and that every cluster's agent connects back to. It's a lighter replacement for Rancher's management server: it keeps Rancher's cluster agent and Fleet, and drops the rest.
-
-```bash
-brew install cbridges1/tap/hyve
-hyve install --host-url https://hyve.example.com
-hyve template create capd-small --class capd --workers 1 --schedule "0 20 * * *"
-hyve deploy create podinfo --helm podinfo --repo https://stefanprodan.github.io/podinfo --to template/capd-small
-hyve cluster create demo -t capd-small
-hyve ui
-```
 
 ## What it does
 
@@ -56,7 +55,7 @@ Environments are namespaces (and Fleet workspaces). Hyve keeps all its state in 
 
 ## How it got here
 
-Hyve started in March 2026 as a GitOps CLI. A Git repository held cluster state, a pluggable module system scripted each cloud provider (Civo, EKS, GKE, AKS) as a versioned package, and hyve's own resource engine reconciled what ran on each cluster.
+Hyve started in October 2025 as a GitOps CLI. A Git repository held cluster state, a pluggable module system scripted each cloud provider (Civo, EKS, GKE, AKS) as a versioned package, and hyve's own resource engine reconciled what ran on each cluster.
 
 Running it against a real home lab showed that most of that re-implemented projects that already do it well. Version 2 rebuilt hyve on standard building blocks:
 
