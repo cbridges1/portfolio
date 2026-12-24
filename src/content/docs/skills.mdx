@@ -7,6 +7,18 @@ import { Card, CardGrid } from "@astrojs/starlight/components";
 import ReleaseStrategies from "../../components/ReleaseStrategies.astro";
 import { observabilityPractices } from "../../data/projects";
 
+## Release Strategies
+
+How I get changes from a commit to users safely — each practice below is in use in my own projects, not just read about.
+
+<ReleaseStrategies />
+
+## Observability & Logging
+
+How I make systems explain themselves — request tracing, structured and audit logs, and health reporting, all in use in my own projects.
+
+<ReleaseStrategies items={observabilityPractices} />
+
 ## Platform & Infrastructure
 
 <CardGrid cols={2}>
@@ -45,18 +57,6 @@ import { observabilityPractices } from "../../data/projects";
 	<Card title="Cloud Firestore" icon="database">Cloud-native NoSQL, GCP deployments</Card>
 	<Card title="Firebase" icon="server">Auth, real-time database, hosting</Card>
 </CardGrid>
-
-## Release Strategies
-
-How I get changes from a commit to users safely — each practice below is in use in my own projects, not just read about.
-
-<ReleaseStrategies />
-
-## Observability & Logging
-
-How I make systems explain themselves — request tracing, structured and audit logs, and health reporting, all in use in my own projects.
-
-<ReleaseStrategies items={observabilityPractices} />
 
 ---
 
