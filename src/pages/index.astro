@@ -2,10 +2,11 @@
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import { Icon } from "@astrojs/starlight/components";
 import ProjectShowcase from "../components/ProjectShowcase.astro";
-import Terminal from "../components/Terminal.astro";
+import BrowserShots from "../components/BrowserShots.astro";
 import VideoDemos from "../components/VideoDemos.astro";
+import ReleaseStrategies from "../components/ReleaseStrategies.astro";
 import { Image } from "astro:assets";
-import { featured, hyveSession, krawlpassScreens, krawlpassVideos } from "../data/projects";
+import { featured, hyveScreens, krawlpassScreens, krawlpassVideos } from "../data/projects";
 
 const base = import.meta.env.BASE_URL;
 
@@ -89,7 +90,7 @@ const more = [
 			</ProjectShowcase>
 
 			<ProjectShowcase {...featured.hyve} theme="hyve" flip>
-				<Terminal title="hyve — zsh" lines={hyveSession} />
+				<BrowserShots shots={[hyveScreens[0]]} url="hyve · local" bare />
 			</ProjectShowcase>
 		</section>
 
@@ -129,6 +130,23 @@ const more = [
 			</div>
 			<p class="section-more">
 				<a href={`${base}skills/`}>All skills <Icon name="right-arrow" size="0.95rem" /></a>
+			</p>
+		</section>
+
+		<section class="home-section">
+			<header class="section-head">
+				<p class="section-kicker">Release engineering</p>
+				<h2>How I ship</h2>
+				<p>
+					Versioned pipelines, feature flags, staged rollouts and verified artifacts — practices I run in my
+					own projects, from Homebrew and Helm to the App Store and Google Play.
+				</p>
+			</header>
+			<ReleaseStrategies compact limit={4} />
+			<p class="section-more">
+				<a href={`${base}skills/#release-strategies`}>
+					All release strategies <Icon name="right-arrow" size="0.95rem" />
+				</a>
 			</p>
 		</section>
 

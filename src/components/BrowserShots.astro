@@ -1,0 +1,99 @@
+---
+/**
+ * Desktop app screenshots in browser-window frames: the first one large,
+ * the rest in a row beneath it.
+ */
+import { Image } from "astro:assets";
+import type { Screenshot } from "../data/projects";
+
+interface Props {
+	shots: Screenshot[];
+	url?: string;
+	/** No captions or outer margin, for use inside another visual. */
+	bare?: boolean;
+}
+
+const { shots, url = "hyve", bare = false } = Astro.props;
+const [lead, ...rest] = shots;
+---
+
+<div class:list={["shots not-content", { "shots--bare": bare }]}>
+	{
+		[lead, ...rest].map((shot, i) => (
+			<figure class:list={["shot", { "shot--lead": i === 0 }]}>
+				<div class="window">
+					<div class="chrome" aria-hidden="true">
+						<span /><span /><span />
+						<span class="url">{url}</span>
+					</div>
+					<Image
+						src={shot.src}
+						alt={shot.alt}
+						widths={i === 0 ? [640, 960, 1440] : [480, 720]}
+						sizes={i === 0 ? "(max-width: 72rem) 100vw, 46rem" : "(max-width: 40rem) 100vw, 23rem"}
+						loading={i === 0 ? "eager" : "lazy"}
+					/>
+				</div>
+				{!bare && <figcaption>{shot.caption}</figcaption>}
+			</figure>
+		))
+	}
+</div>
+
+<style>
+	.shots {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem 1rem;
+		margin-block: 1.5rem 2rem;
+	}
+	.shots--bare { margin: 0; width: 100%; }
+	.shot { margin: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+	.shot--lead { grid-column: 1 / -1; }
+	@media (max-width: 40rem) {
+		.shots { grid-template-columns: 1fr; }
+	}
+	.window {
+		border-radius: 0.75rem;
+		overflow: hidden;
+		border: 1px solid var(--sl-color-hairline);
+		background: #0b0b0c;
+		box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.55);
+	}
+	.chrome {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.55rem 0.75rem;
+		background: #161618;
+		border-bottom: 1px solid hsl(0 0% 100% / 0.06);
+	}
+	.chrome span:not(.url) {
+		width: 0.6rem;
+		height: 0.6rem;
+		border-radius: 50%;
+		background: #ff5f57;
+	}
+	.chrome span:nth-child(2) { background: #febc2e; }
+	.chrome span:nth-child(3) { background: #28c840; }
+	.url {
+		margin-inline: auto;
+		padding: 0.1rem 2.5rem;
+		border-radius: 0.35rem;
+		font-family: var(--jb-font-mono);
+		font-size: 0.7rem;
+		color: #8b8b90;
+		background: hsl(0 0% 100% / 0.05);
+		transform: translateX(-1.2rem);
+	}
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	figcaption {
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+		text-align: center;
+	}
+</style>

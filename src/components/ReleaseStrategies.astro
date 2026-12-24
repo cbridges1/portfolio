@@ -1,0 +1,110 @@
+---
+/**
+ * Release strategies, each with where it's used. `compact` shows titles and
+ * one-line summaries only (homepage); the full version adds the details.
+ */
+import { releaseStrategies } from "../data/projects";
+
+interface Props {
+	compact?: boolean;
+	limit?: number;
+}
+
+const { compact = false, limit } = Astro.props;
+const items = limit ? releaseStrategies.slice(0, limit) : releaseStrategies;
+const tone = (where: string) =>
+	where === "Hyve" ? "hyve" : where === "Krawlpass" ? "krawl" : "both";
+---
+
+<ol class:list={["strategies not-content", { "strategies--compact": compact }]}>
+	{
+		items.map((s, i) => (
+			<li class="strategy">
+				<span class="num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+				<div class="body">
+					<h3>{s.title}</h3>
+					<p class="summary">{s.summary}</p>
+					{!compact && <p class="practice" set:html={s.practice.replace(/`([^`]+)`/g, "<code>$1</code>")} />}
+					<span class:list={["where", `where--${tone(s.where)}`]}>{s.where}</span>
+				</div>
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	.strategies {
+		list-style: none;
+		margin: 1.5rem 0 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+		gap: 1rem;
+	}
+	.strategies--compact {
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	}
+	.strategy {
+		display: flex;
+		gap: 0.9rem;
+		margin: 0;
+		padding: 1.25rem;
+		border-radius: 1rem;
+		border: 1px solid var(--sl-color-hairline);
+		background: var(--jb-surface);
+		transition: border-color 0.2s ease;
+	}
+	.strategy:hover { border-color: var(--sl-color-gray-5); }
+	.num {
+		font-family: var(--jb-font-mono);
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-accent);
+		padding-top: 0.15rem;
+	}
+	.body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		min-width: 0;
+	}
+	h3 {
+		margin: 0;
+		font-size: var(--sl-text-base);
+		font-weight: 650;
+		letter-spacing: -0.01em;
+		line-height: 1.35;
+		color: var(--sl-color-white);
+	}
+	.summary {
+		margin: 0;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+		line-height: 1.55;
+	}
+	.practice {
+		margin: 0.15rem 0 0;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+		line-height: 1.6;
+	}
+	.practice :global(code) {
+		font-size: 0.85em;
+		padding: 0.05rem 0.3rem;
+		border-radius: 0.3rem;
+		background: var(--jb-surface-2);
+	}
+	.where {
+		align-self: flex-start;
+		margin-top: auto;
+		padding: 0.15rem 0.55rem;
+		border-radius: 999px;
+		font-family: var(--jb-font-mono);
+		font-size: var(--sl-text-xs);
+		border: 1px solid var(--sl-color-hairline);
+		color: var(--sl-color-gray-2);
+	}
+	.where--hyve { color: var(--jb-hyve); }
+	.where--krawl { color: var(--jb-krawl); }
+	.where--both { color: var(--sl-color-accent); }
+	.strategy .where { margin-top: 0.4rem; }
+</style>
