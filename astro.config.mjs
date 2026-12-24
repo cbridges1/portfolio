@@ -48,11 +48,10 @@ export default defineConfig({
         {
           label: "Projects",
           items: [
-            { label: "Acsys", link: "/projects/acsys/" },
             { label: "Hyve", link: "/projects/hyve/" },
             { label: "Krawlpass", link: "/projects/krawlpass/" },
-            { label: "Portainer CLI", link: "/projects/portainer-cli/" },
             { label: "React Native AdMob", link: "/projects/react-native-admob/" },
+            { label: "Miscellaneous", link: "/projects/miscellaneous/" },
           ],
         },
         { label: "Skills", link: "/skills/" },

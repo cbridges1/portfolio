@@ -31,15 +31,18 @@ experience:
       - Built and maintained a JSP, HTML, and CSS web application giving business users self-service access to backend systems for testing future-dated claims.
       - Also supported legacy EDI processes on the mainframe (COBOL, JCL).
 projects:
-  - name: Hyve — GitOps CLI for Kubernetes cluster lifecycle management
+  - name: Hyve — Kubernetes cluster platform on Cluster API and Fleet
     href: https://cbridges1.github.io/hyve-website/
     bullets:
-      - "Go CLI that manages Kubernetes clusters end-to-end from a Git state repository: create/scale/delete against any cloud, then drift-detect and reconcile in-cluster resources on every cycle."
-      - "Pluggable module system lets any provider (Civo, AWS EKS, GCP GKE, Azure AKS shipped as first-party examples) be scripted as a versioned, content-addressed package — no cloud SDKs embedded in the core."
-  - name: Acsys — CMS for Firestore, MySQL & SQLite
-    href: https://github.com/acsysio/acsys
+      - "Go CLI, controller and host that build clusters from Cluster API templates (locked variables, scheduled expiry) and deliver apps through Fleet ClusterGroups."
+      - "Host endpoint speaks Rancher's agent tunnel protocol and proxies kubectl to every cluster as the signed-in user, with OIDC sign-in, API tokens and an audit log; replaced Rancher on a production home-lab cluster."
+      - "Embedded React/TypeScript UI with live settings, a resource explorer and an in-browser kubectl shell; shipped through GoReleaser, Helm and Homebrew."
+  - name: Krawlpass — Location app for iPhone, Android and the web
+    href: https://krawlpass.com
     bullets:
-      - Open-source content management system built with React and Express for updating content on small websites.
+      - "React/TypeScript app wrapped with Capacitor, with background GPS recording and route following through native Swift and Java code; live on the App Store and Google Play."
+      - "Hono API on Cloudflare Workers (Durable Objects, R2, libSQL) with sign-in, sync, live sharing and RevenueCat subscriptions, all switchable per platform, group or person from a React admin portal."
+      - "GitHub Actions pipeline that tests, deploys to Cloudflare and uploads iOS and Android builds to TestFlight and the Play Console from any branch."
 education:
   - school: Jacksonville State University
     location: Jacksonville, AL
